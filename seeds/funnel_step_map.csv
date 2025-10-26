@@ -1,0 +1,12 @@
+stage_name,funnel_step,funnel_index,kpi_name
+Lead Generation,Step 1: Lead Generation,1,Lead Generation
+Qualified lead,Step 2: Qualified Lead,2,Qualified Lead
+Sales Call 1,Step 2.1: Sales Call 1,21,Sales Call 1
+Needs Assessment,Step 3: Needs Assessment,3,Needs Assessment
+Sales Call 2,Step 3.1: Sales Call 2,31,Sales Call 2
+Proposal/Quote Preparation,Step 4: Proposal/Quote Preparation,4,Proposal/Quote Preparation
+Negotiation,Step 5: Negotiation,5,Negotiation
+Closing,Step 6: Closing,6,Closing
+Implementation/Onboarding,Step 7: Implementation/Onboarding,7,Implementation/Onboarding
+Follow-up/Customer Success,Step 8: Follow-up/Customer Success,8,Follow-up/Customer Success
+Renewal/Expansion,Step 9: Renewal/Expansion,9,Renewal/Expansion

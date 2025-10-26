@@ -1,0 +1,51 @@
+version: 2
+
+exposures:
+  - name: sales_funnel_dashboard
+    type: dashboard
+    maturity: high
+    url: https://bi.example.com/dashboards/sales-funnel
+    description: |
+      Executive dashboard showing monthly funnel counts and conversion rates
+      across the Pipedrive lifecycle. Powered by rep_sales_funnel_monthly and
+      stage duration aggregates.
+
+    tags: ["pipedrive", "funnel", "executive"]
+    owner:
+      name: BI & Analytics
+      email: you@example.com
+
+    depends_on:
+      - ref('rep_sales_funnel_monthly')
+      - ref('rep_stage_duration_monthly')
+      - ref('dim_stage')
+      - ref('dim_user')
+
+    meta:
+      domain: "Revenue"
+      pii: false
+      slos:
+        freshness_minutes: 60
+        max_failed_builds: 0
+
+  - name: revenue_ops_notebook
+    type: analysis
+    maturity: medium
+    url: https://notebooks.example.com/workspaces/rev-ops/funnel-deep-dive
+    description: |
+      Revenue Ops ad-hoc notebook exploring stage leakage and dwell-time outliers.
+      Uses granular stage events and sales call facts.
+
+    tags: ["pipedrive", "diagnostics", "leakage"]
+    owner:
+      name: Revenue Operations
+      email: revops@example.com
+
+    depends_on:
+      - ref('fct_deal_stage_events')
+      - ref('fct_sales_calls')
+      - ref('dim_stage')
+
+    meta:
+      domain: "Revenue"
+      pii: false

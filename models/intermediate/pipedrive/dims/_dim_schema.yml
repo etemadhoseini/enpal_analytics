@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: dim_stage
+    description: "Conformed stage dimension (current SCD rows)."
+    columns:
+      - name: stage_key
+        data_type: integer
+        description: "Surrogate key (same as stage_id)."
+        data_tests: [not_null, unique]
+      - name: stage_id
+        data_type: integer
+        description: "Natural key from Pipedrive."
+        data_tests: [not_null]
+      - name: stage_name
+        data_type: text
+        description: "Stage display name."
+        data_tests: [not_null]
+
+  - name: dim_user
+    description: "Conformed user dimension (current SCD rows)."
+    columns:
+      - name: user_key
+        data_type: integer
+        description: "Surrogate key (same as user_id)."
+        data_tests: [not_null, unique]
+      - name: user_id
+        data_type: integer
+        description: "Natural key from Pipedrive."
+        data_tests: [not_null]
+      - name: user_name
+        data_type: text
+        description: "User display name."
+        data_tests: [not_null]
+      - name: email
+        data_type: text
+        description: "User email (PII)."
+        meta: { pii: true }
+
+  - name: dim_activity_type
+    description: "Activity type dimension (current SCD rows)."
+    columns:
+      - name: activity_type_key
+        data_type: integer
+        description: "Surrogate key (same as activity_type_id)."
+        data_tests: [not_null, unique]
+      - name: activity_type_id
+        data_type: integer
+        description: "Natural key from Pipedrive."
+        data_tests: [not_null]
+      - name: activity_type_name
+        data_type: text
+        description: "Display name."
+        data_tests: [not_null]
+      - name: activity_type_machine_key
+        data_type: text
+        description: "Machine key used in stg/activity."
+        data_tests: [not_null]

@@ -1,0 +1,62 @@
+version: 2
+
+semantic_models:
+  - name: fct_funnel_events_semantic
+    model: ref('fct_funnel_events')
+    entities:
+      - name: deal
+        type: primary
+        expr: deal_id
+    dimensions:
+      - name: funnel_step
+        type: categorical
+      - name: event_month
+        type: time
+        expr: "date_trunc('month', event_at)"
+        type_params:
+          time_granularity: month
+    measures:
+      - name: deals_reached_step
+        agg: count_distinct
+        expr: deal_id
+        agg_time_dimension: event_month
+
+  - name: fct_deal_stage_events_semantic
+    model: ref('fct_deal_stage_events')
+    entities:
+      - name: deal
+        type: primary
+        expr: deal_id
+    dimensions:
+      - name: stage_id
+        type: categorical
+      - name: stage_event_month
+        type: time
+        expr: "date_trunc('month', event_at)"
+        type_params:
+          time_granularity: month
+    measures:
+      - name: stage_entries
+        agg: count_distinct
+        expr: deal_id
+        agg_time_dimension: stage_event_month
+
+  - name: fct_sales_calls_semantic
+    model: ref('fct_sales_calls')
+    entities:
+      - name: deal
+        type: primary
+        expr: deal_id
+    dimensions:
+      - name: activity_type_key
+        type: categorical
+      - name: call_event_month
+        type: time
+        expr: "date_trunc('month', event_at)"
+        type_params:
+          time_granularity: month
+    measures:
+      - name: sales_calls
+        agg: count_distinct
+        expr: deal_id
+        agg_time_dimension: call_event_month
