@@ -1,36 +1,82 @@
+name: "enpal_analytics"
+version: "1.0.0"
+config-version: 2
 
-# Name your project! Project names should contain only lowercase characters
-# and underscores. A good package name should reflect your organization's
-# name or the intended use of these models
-name: 'enpal_assessment_project'
-version: '1.0.0'
+profile: "enpal"
 
-# This setting configures which "profile" dbt uses for this project.
-profile: 'enpal_assessment_project'
-
-# These configurations specify where dbt should look for different types of files.
-# The `model-paths` config, for example, states that models in this project can be
-# found in the "models/" directory. You probably won't need to change these!
 model-paths: ["models"]
-analysis-paths: ["analyses"]
-test-paths: ["tests"]
+snapshot-paths: ["snapshots"]
 seed-paths: ["seeds"]
 macro-paths: ["macros"]
-snapshot-paths: ["snapshots"]
-
-clean-targets:         # directories to be removed by `dbt clean`
-  - "target"
-  - "dbt_packages"
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+docs-paths: ["docs"]
 
 
-# Configuring models
-# Full documentation: https://docs.getdbt.com/docs/configuring-models
+quoting:
+  database: false
+  schema: false
+  identifier: false
 
-# In this example config, we tell dbt to build all models in the example/
-# directory as views. These settings can be overridden in the individual model
-# files using the `{{ config(...) }}` macro.
+packages-install-path: "dbt_packages"
+clean-targets: ["dbt_packages", "target"]
+
+
 models:
-  enpal_assessment_project:
-    # Config indicated by + and applies to all files under models/example/
-    +schema: pipedrive_analytics
-    +materialized: table
+  +persist_docs:
+    relation: true
+    columns: true
+
+  enpal_analytics:
+    staging:
+      +materialized: view
+      +schema: staging
+      +tags: ["layer:staging"]
+      +access: protected
+
+    intermediate:
+      +schema: intermediate
+      +tags: ["layer:intermediate"]
+      +access: protected
+
+      pipedrive:
+        dims:
+          +materialized: table
+          +contract:
+            enforced: false
+
+        facts:
+          +materialized: incremental
+          +on_schema_change: append_new_columns
+          +contract:
+            enforced: false
+
+    marts:
+      +schema: mart
+      +tags: ["layer:mart"]
+      +access: protected
+
+      reports:
+        pipedrive:
+          +materialized: view
+          +access: public
+          
+    util:
+      +schema: util
+      +materialized: table
+      +access: protected
+
+seeds:
+  +schema: util
+  +quote_columns: false
+  enpal_analytics:
+    funnel_step_map:
+      +column_types:
+        funnel_index: integer
+
+vars:
+  incremental_lookback_days: 3
+
+dispatch:
+  - macro_namespace: dbt_utils
+    search_order: ['enpal_analytics', 'dbt_utils']

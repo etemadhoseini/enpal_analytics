@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: fct_deal_stage_events
+    description: "Fact of the first time each deal reaches a Pipedrive stage."
+    columns:
+      - name: deal_id
+        data_type: integer
+        description: "Deal natural key."
+        data_tests: [not_null]
+      - name: stage_id
+        data_type: integer
+        description: "Stage natural key from Pipedrive."
+        data_tests: [not_null]
+      - name: stage_name
+        data_type: text
+        description: "Stage name at the time of the event."
+      - name: event_at
+        data_type: timestamp
+        description: "Timestamp when the deal first entered the stage."
+        data_tests: [not_null]
+
+  - name: fct_sales_calls
+    description: "Fact of sales-call activities associated to deals."
+    columns:
+      - name: deal_id
+        data_type: integer
+        description: "Deal natural key."
+        data_tests: [not_null]
+      - name: activity_type_name
+        data_type: text
+        description: "Activity type name (e.g., 'Sales Call 1')."
+        data_tests: [not_null]
+      - name: assigned_to_user_id
+        data_type: integer
+        description: "User responsible for the activity."
+      - name: event_at
+        data_type: timestamp
+        description: "Scheduled/actual time of the call."
+        data_tests: [not_null]
+
+  - name: fct_funnel_events
+    description: "Union of deal stage entries and sales-call milestones mapped to standardized funnel steps."
+    columns:
+      - name: deal_id
+        data_type: integer
+        description: "Deal natural key."
+        data_tests: [not_null]
+      - name: funnel_step
+        data_type: text
+        description: "Standardized funnel step label (Step 1..9)."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - "Step 1: Lead Generation"
+                  - "Step 2: Qualified Lead"
+                  - "Step 2.1: Sales Call 1"
+                  - "Step 3: Needs Assessment"
+                  - "Step 3.1: Sales Call 2"
+                  - "Step 4: Proposal/Quote Preparation"
+                  - "Step 5: Negotiation"
+                  - "Step 6: Closing"
+                  - "Step 7: Implementation/Onboarding"
+                  - "Step 8: Follow-up/Customer Success"
+                  - "Step 9: Renewal/Expansion"
+      - name: event_at
+        data_type: timestamp
+        description: "Timestamp when the deal reached the step (first occurrence)."
+        data_tests: [not_null]
+      - name: source_event
+        data_type: text
+        description: "Origin of the funnel event (e.g. 'stage_transition', 'sales_call')."
+      - name: stage_id
+        data_type: integer
+        description: "Pipedrive stage id when applicable (null for pure call steps)."
+      - name: activity_type_key
+        data_type: text
+        description: "Pipedrive activity type (for call-derived steps)."

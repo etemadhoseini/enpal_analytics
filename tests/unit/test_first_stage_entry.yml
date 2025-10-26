@@ -1,0 +1,25 @@
+version: 2
+
+unit_tests:
+  - name: first_stage_entry_picks_min_time
+    model: int_first_stage_entry
+
+    given:
+      - input: "ref('stg_pipedrive__deal_changes')"
+        rows:
+          - deal_id: 1
+            changed_field_key: 'stage_id'
+            new_value_int: 2
+            new_value_ts: null
+            change_time: '2025-01-10 10:00:00'
+          - deal_id: 1
+            changed_field_key: 'stage_id'
+            new_value_int: 2
+            new_value_ts: null
+            change_time: '2025-01-09 09:00:00'
+
+    expect:
+      rows:
+        - deal_id: 1
+          stage_id: 2
+          event_at: '2025-01-09 09:00:00'

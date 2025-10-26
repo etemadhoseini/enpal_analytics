@@ -1,0 +1,31 @@
+version: 2
+
+metrics:
+  - name: deals_reached_step
+    type: simple
+    label: "Deals reached step"
+    type_params:
+      measure: deals_reached_step
+
+  - name: conversion_rate_qualified_to_close
+    type: ratio
+    label: "Conversion rate: Qualified → Close"
+    type_params:
+      numerator:
+        name: deals_reached_step
+        filter: "funnel_step = 'Step 6: Closing'"
+      denominator:
+        name: deals_reached_step
+        filter: "funnel_step = 'Step 2: Qualified Lead'"
+
+  - name: stage_entries
+    type: simple
+    label: "Stage entries"
+    type_params:
+      measure: stage_entries
+
+  - name: sales_calls
+    type: simple
+    label: "Sales calls (first per deal)"
+    type_params:
+      measure: sales_calls

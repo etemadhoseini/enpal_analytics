@@ -1,0 +1,77 @@
+# ----------------------------
+# dbt build + target artifacts
+# ----------------------------
+target/
+dbt_packages/
+.dbt_packages/
+dbt_modules/
+logs/
+.venv/
+.env/
+.elementary/
+*.dbt
+
+# ----------------------------
+# OS and editor noise
+# ----------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+
+# ----------------------------
+# Python / virtual environments
+# ----------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+.envrc
+.venv*/
+venv*/
+pip-wheel-metadata/
+build/
+dist/
+
+# ----------------------------
+# Jupyter / notebooks
+# ----------------------------
+.ipynb_checkpoints/
+*.ipynb
+
+# ----------------------------
+# IDE / tooling
+# ----------------------------
+.vscode/
+.idea/
+*.code-workspace
+
+# ----------------------------
+# OS / temporary files
+# ----------------------------
+*.log
+*.tmp
+*.bak
+*.old
+~$*
+
+# ----------------------------
+# Local configs and secrets
+# ----------------------------
+profiles.yml
+secrets.yml
+.env.local
+.env.dev
+.env.prod
+.envrc
+
+# ----------------------------
+# Elementary & data observability
+# ----------------------------
+.elementary/
+elementary_outputs/
+elementary-reports/
+elementary-logs/

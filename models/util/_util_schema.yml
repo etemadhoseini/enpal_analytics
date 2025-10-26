@@ -1,0 +1,12 @@
+version: 2
+models:
+  - name: mf_time_spine
+    description: "Day-grain time spine used by the semantic layer"
+    columns:
+      - name: date_day
+        description: "Calendar date at day granularity"
+        tests: []
+        meta: {}
+        granularity: day
+    time_spine:
+      standard_granularity_column: date_day
